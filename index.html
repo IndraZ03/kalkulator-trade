@@ -1,487 +1,368 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kalkulator Trading Crypto</title>
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-      /* Custom styles */
-      body {
-        font-family: "Inter", sans-serif;
-        -webkit-tap-highlight-color: transparent; /* Disable tap highlight on mobile */
-      }
-      /* Style for number input arrows */
-      input[type="number"]::-webkit-inner-spin-button,
-      input[type="number"]::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-      }
-      input[type="number"] {
-        -moz-appearance: textfield;
-      }
-      .result-value {
-        transition: all 0.3s ease-in-out;
-      }
-      .mode-label {
-        transition: color 0.3s ease;
-      }
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Disable tap highlight on mobile */
+        }
+        /* Style for number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+          -webkit-appearance: none; 
+          margin: 0; 
+        }
+        input[type=number] {
+          -moz-appearance: textfield;
+        }
+        .result-value {
+            transition: all 0.3s ease-in-out;
+        }
+        .mode-label {
+            transition: color 0.3s ease;
+        }
+        /* Custom slider styles */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        /* Thumb */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6; /* blue-600 */
+            cursor: pointer;
+            margin-top: -6px; /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+            box-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+        /* Track */
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #4b5563; /* gray-600 */
+            border-radius: 5px;
+        }
+        input[type=range]:focus::-webkit-slider-runnable-track {
+            background: #6b7280; /* gray-500 */
+        }
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #4b5563;
+            border-radius: 5px;
+        }
+
     </style>
-  </head>
-  <body
-    class="bg-gray-900 text-gray-200 flex items-center justify-center min-h-screen p-4"
-  >
+</head>
+<body class="bg-gray-900 text-gray-200 flex items-center justify-center min-h-screen p-4">
+
     <div class="w-full max-w-md mx-auto">
-      <div
-        class="bg-gray-800 border border-gray-700 rounded-2xl shadow-2xl p-6 md:p-8"
-      >
-        <!-- Header -->
-        <div class="text-center mb-6">
-          <h1 class="text-2xl md:text-3xl font-bold text-white">
-            Kalkulator Trading Crypto by Indra
-          </h1>
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl shadow-2xl p-6 md:p-8">
+            
+            <!-- Header -->
+            <div class="text-center mb-6">
+                <h1 class="text-2xl md:text-3xl font-bold text-white">Kalkulator Trading Crypto by Indra</h1>
+            </div>
+
+            <!-- Mode Toggle Switch -->
+            <div class="flex items-center justify-center space-x-3 mb-8">
+                <span id="labelMode1" class="font-medium text-white mode-label">Hitung Margin</span>
+                <label for="modeToggle" class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="modeToggle" class="sr-only peer">
+                    <div class="w-14 h-7 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-blue-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 flex items-center justify-center">
+                        <svg class="absolute left-1.5 h-4 w-4 text-blue-500 z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8v1m0 10v1m0-7h.01M6 12h.01M18 12h.01M7 16h.01M17 16h.01" />
+                        </svg>
+                         <svg class="absolute right-1 h-4 w-4 text-white z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                </label>
+                <span id="labelMode2" class="font-medium text-gray-500 mode-label">Hitung Profit</span>
+            </div>
+
+            <!-- Input Form -->
+            <div class="space-y-5">
+                <!-- Mode 1 Inputs: Calculate from Profit -->
+                <div id="modeProfitInputs">
+                    <label for="desiredProfit" class="block mb-2 text-sm font-medium text-gray-300">🎯 Keuntungan yang Diinginkan ($)</label>
+                    <input type="number" id="desiredProfit" class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" placeholder="Contoh: 100">
+                </div>
+
+                <!-- Mode 2 Inputs: Calculate from Margin -->
+                <div id="modeMarginInputs" class="hidden">
+                    <label for="marginInput" class="block mb-2 text-sm font-medium text-gray-300">💼 Margin ($)</label>
+                    <input type="number" id="marginInput" class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" placeholder="Contoh: 50">
+                </div>
+
+                <!-- Common Inputs -->
+                <div>
+                     <label for="leverageSlider" class="flex justify-between items-center mb-2 text-sm font-medium text-gray-300">
+                        <span>⚡ Leverage</span>
+                        <span id="leverageValue" class="font-bold text-blue-400 text-base">10x</span>
+                    </label>
+                    <input id="leverageSlider" type="range" min="1" max="125" value="10" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div>
+                    <label for="entryPrice" class="block mb-2 text-sm font-medium text-gray-300">📈 Harga Entry ($)</label>
+                    <input type="number" id="entryPrice" class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" placeholder="Contoh: 20000">
+                </div>
+                <div>
+                    <label for="takeProfit" class="block mb-2 text-sm font-medium text-gray-300">💰 Harga Take Profit / TP ($)</label>
+                    <input type="number" id="takeProfit" class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" placeholder="Contoh: 21000">
+                </div>
+                <div>
+                    <label for="stopLoss" class="block mb-2 text-sm font-medium text-gray-300">🛑 Harga Stop Loss / SL ($)</label>
+                    <input type="number" id="stopLoss" class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" placeholder="Contoh: 19500">
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="my-8 border-t border-gray-700"></div>
+
+            <!-- Results Section -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-semibold text-center text-white mb-4">Hasil Perhitungan</h2>
+                
+                <div class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center">
+                    <span id="resultLabel1" class="font-medium text-gray-300">Margin yang Dibutuhkan:</span>
+                    <div class="text-right">
+                        <span id="resultValue1" class="font-bold text-lg text-blue-400 result-value">-</span>
+                        <p id="resultValue1Idr" class="text-xs text-gray-400 h-4"></p>
+                    </div>
+                </div>
+                
+                <div id="positionSizeRow" class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center">
+                    <span class="font-medium text-gray-300">Ukuran Posisi:</span>
+                    <div class="text-right">
+                        <span id="positionSizeResult" class="font-bold text-lg text-teal-400 result-value">-</span>
+                        <p id="positionSizeResultIdr" class="text-xs text-gray-400 h-4"></p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center">
+                    <span class="font-medium text-gray-300">Potensi Kerugian (jika SL):</span>
+                     <div class="text-right">
+                        <span id="lossResult" class="font-bold text-lg text-red-400 result-value">-</span>
+                        <p id="lossResultIdr" class="text-xs text-gray-400 h-4"></p>
+                    </div>
+                </div>
+                 <div class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center">
+                    <span class="font-medium text-gray-300">Risk/Reward Ratio:</span>
+                    <span id="rrrResult" class="font-bold text-lg text-green-400 result-value">-</span>
+                </div>
+            </div>
+
         </div>
-
-        <!-- Mode Toggle Switch -->
-        <div class="flex items-center justify-center space-x-3 mb-8">
-          <span id="labelMode1" class="font-medium text-white mode-label"
-            >Hitung Margin</span
-          >
-          <label
-            for="modeToggle"
-            class="relative inline-flex items-center cursor-pointer"
-          >
-            <input type="checkbox" id="modeToggle" class="sr-only peer" />
-            <div
-              class="w-14 h-7 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-blue-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 flex items-center justify-center"
-            >
-              <svg
-                class="absolute left-1.5 h-4 w-4 text-blue-500 z-10"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8v1m0 10v1m0-7h.01M6 12h.01M18 12h.01M7 16h.01M17 16h.01"
-                />
-              </svg>
-              <svg
-                class="absolute right-1 h-4 w-4 text-white z-10"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                />
-              </svg>
-            </div>
-          </label>
-          <span id="labelMode2" class="font-medium text-gray-500 mode-label"
-            >Hitung Profit</span
-          >
-        </div>
-
-        <!-- Input Form -->
-        <div class="space-y-5">
-          <!-- Mode 1 Inputs: Calculate from Profit -->
-          <div id="modeProfitInputs">
-            <label
-              for="desiredProfit"
-              class="block mb-2 text-sm font-medium text-gray-300"
-              >🎯 Keuntungan yang Diinginkan ($)</label
-            >
-            <input
-              type="number"
-              id="desiredProfit"
-              class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
-              placeholder="Contoh: 100"
-            />
-          </div>
-
-          <!-- Mode 2 Inputs: Calculate from Margin -->
-          <div id="modeMarginInputs" class="hidden space-y-5">
-            <div>
-              <label
-                for="marginInput"
-                class="block mb-2 text-sm font-medium text-gray-300"
-                >💼 Margin ($)</label
-              >
-              <input
-                type="number"
-                id="marginInput"
-                class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
-                placeholder="Contoh: 50"
-              />
-            </div>
-            <div>
-              <label
-                for="leverageInput"
-                class="block mb-2 text-sm font-medium text-gray-300"
-                >⚡ Leverage (x)</label
-              >
-              <input
-                type="number"
-                id="leverageInput"
-                class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
-                placeholder="Contoh: 10"
-              />
-            </div>
-          </div>
-
-          <!-- Common Inputs -->
-          <div>
-            <label
-              for="entryPrice"
-              class="block mb-2 text-sm font-medium text-gray-300"
-              >📈 Harga Entry ($)</label
-            >
-            <input
-              type="number"
-              id="entryPrice"
-              class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
-              placeholder="Contoh: 20000"
-            />
-          </div>
-          <div>
-            <label
-              for="takeProfit"
-              class="block mb-2 text-sm font-medium text-gray-300"
-              >💰 Harga Take Profit / TP ($)</label
-            >
-            <input
-              type="number"
-              id="takeProfit"
-              class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
-              placeholder="Contoh: 21000"
-            />
-          </div>
-          <div>
-            <label
-              for="stopLoss"
-              class="block mb-2 text-sm font-medium text-gray-300"
-              >🛑 Harga Stop Loss / SL ($)</label
-            >
-            <input
-              type="number"
-              id="stopLoss"
-              class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
-              placeholder="Contoh: 19500"
-            />
-          </div>
-        </div>
-
-        <!-- Divider -->
-        <div class="my-8 border-t border-gray-700"></div>
-
-        <!-- Results Section -->
-        <div class="space-y-4">
-          <h2 class="text-xl font-semibold text-center text-white mb-4">
-            Hasil Perhitungan
-          </h2>
-
-          <div
-            class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center"
-          >
-            <span id="resultLabel1" class="font-medium text-gray-300"
-              >Margin yang Dibutuhkan:</span
-            >
-            <div class="text-right">
-              <span
-                id="resultValue1"
-                class="font-bold text-lg text-blue-400 result-value"
-                >-</span
-              >
-              <p id="resultValue1Idr" class="text-xs text-gray-400 h-4"></p>
-            </div>
-          </div>
-
-          <div
-            class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center"
-          >
-            <span id="resultLabel2" class="font-medium text-gray-300"
-              >Leverage yang Diperlukan:</span
-            >
-            <span
-              id="resultValue2"
-              class="font-bold text-lg text-yellow-400 result-value"
-              >-</span
-            >
-          </div>
-
-          <div
-            class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center"
-          >
-            <span class="font-medium text-gray-300"
-              >Potensi Kerugian (jika SL):</span
-            >
-            <div class="text-right">
-              <span
-                id="lossResult"
-                class="font-bold text-lg text-red-400 result-value"
-                >-</span
-              >
-              <p id="lossResultIdr" class="text-xs text-gray-400 h-4"></p>
-            </div>
-          </div>
-          <div
-            class="bg-gray-900/50 p-4 rounded-lg flex justify-between items-center"
-          >
-            <span class="font-medium text-gray-300">Risk/Reward Ratio:</span>
-            <span
-              id="rrrResult"
-              class="font-bold text-lg text-green-400 result-value"
-              >-</span
-            >
-          </div>
-        </div>
-      </div>
-      <footer class="text-center mt-6">
-        <p class="text-xs text-gray-500">
-          Kurs $1 = Rp16.400 (perkiraan). Selalu DYOR.
-        </p>
-      </footer>
+        <footer class="text-center mt-6">
+            <p class="text-xs text-gray-500">Kurs $1 = Rp16.400 (perkiraan). Selalu DYOR.</p>
+        </footer>
     </div>
 
     <script>
-      // --- Configuration ---
-      const USD_TO_IDR_RATE = 16400;
+        // --- Configuration ---
+        const USD_TO_IDR_RATE = 16400;
 
-      // --- DOM Elements ---
-      const modeToggle = document.getElementById("modeToggle");
+        // --- DOM Elements ---
+        const modeToggle = document.getElementById('modeToggle');
+        
+        // Input Groups
+        const modeProfitInputs = document.getElementById('modeProfitInputs');
+        const modeMarginInputs = document.getElementById('modeMarginInputs');
 
-      // Input Groups
-      const modeProfitInputs = document.getElementById("modeProfitInputs");
-      const modeMarginInputs = document.getElementById("modeMarginInputs");
+        // Inputs
+        const desiredProfitInput = document.getElementById('desiredProfit');
+        const marginInput = document.getElementById('marginInput');
+        const leverageSlider = document.getElementById('leverageSlider');
+        const leverageValue = document.getElementById('leverageValue');
+        const entryPriceInput = document.getElementById('entryPrice');
+        const takeProfitInput = document.getElementById('takeProfit');
+        const stopLossInput = document.getElementById('stopLoss');
 
-      // Inputs
-      const desiredProfitInput = document.getElementById("desiredProfit");
-      const marginInput = document.getElementById("marginInput");
-      const leverageInput = document.getElementById("leverageInput");
-      const entryPriceInput = document.getElementById("entryPrice");
-      const takeProfitInput = document.getElementById("takeProfit");
-      const stopLossInput = document.getElementById("stopLoss");
+        // Result Rows and Values
+        const resultLabel1 = document.getElementById('resultLabel1');
+        const resultValue1 = document.getElementById('resultValue1');
+        const resultValue1Idr = document.getElementById('resultValue1Idr');
+        const positionSizeResult = document.getElementById('positionSizeResult');
+        const positionSizeResultIdr = document.getElementById('positionSizeResultIdr');
+        const lossResult = document.getElementById('lossResult');
+        const lossResultIdr = document.getElementById('lossResultIdr');
+        const rrrResult = document.getElementById('rrrResult');
+        
+        const allInputs = [desiredProfitInput, marginInput, leverageSlider, entryPriceInput, takeProfitInput, stopLossInput];
 
-      // Result Labels and Values
-      const resultLabel1 = document.getElementById("resultLabel1");
-      const resultValue1 = document.getElementById("resultValue1");
-      const resultValue1Idr = document.getElementById("resultValue1Idr");
-      const resultLabel2 = document.getElementById("resultLabel2");
-      const resultValue2 = document.getElementById("resultValue2");
-      const lossResult = document.getElementById("lossResult");
-      const lossResultIdr = document.getElementById("lossResultIdr");
-      const rrrResult = document.getElementById("rrrResult");
+        // --- Functions ---
+        
+        function calculateFromProfit() {
+            const desiredProfit = parseFloat(desiredProfitInput.value);
+            const leverage = parseFloat(leverageSlider.value);
+            const entryPrice = parseFloat(entryPriceInput.value);
+            const takeProfitPrice = parseFloat(takeProfitInput.value);
+            const stopLossPrice = parseFloat(stopLossInput.value);
 
-      const allInputs = [
-        desiredProfitInput,
-        marginInput,
-        leverageInput,
-        entryPriceInput,
-        takeProfitInput,
-        stopLossInput,
-      ];
+            if (isNaN(desiredProfit) || isNaN(entryPrice) || isNaN(takeProfitPrice) || isNaN(stopLossPrice) || desiredProfit <= 0 || entryPrice <= 0 || takeProfitPrice <= 0 || stopLossPrice <= 0) {
+                resetResults(); return;
+            }
+            
+            const isLong = takeProfitPrice > entryPrice;
+            if ((isLong && (entryPrice >= takeProfitPrice || entryPrice <= stopLossPrice)) || (!isLong && (entryPrice <= takeProfitPrice || entryPrice >= stopLossPrice))) {
+                showError(); return;
+            }
+            
+            const priceDiffToProfit = Math.abs(takeProfitPrice - entryPrice);
+            if (priceDiffToProfit === 0) { resetResults(); return; }
 
-      // --- Functions ---
+            const quantity = desiredProfit / priceDiffToProfit;
+            const positionSize = quantity * entryPrice;
+            const requiredMargin = positionSize / leverage;
+            const potentialLoss = quantity * Math.abs(entryPrice - stopLossPrice);
+            const rrr = potentialLoss > 0 ? desiredProfit / potentialLoss : 0;
 
-      function calculateFromProfit() {
-        const desiredProfit = parseFloat(desiredProfitInput.value);
-        const entryPrice = parseFloat(entryPriceInput.value);
-        const takeProfitPrice = parseFloat(takeProfitInput.value);
-        const stopLossPrice = parseFloat(stopLossInput.value);
-
-        if (
-          isNaN(desiredProfit) ||
-          isNaN(entryPrice) ||
-          isNaN(takeProfitPrice) ||
-          isNaN(stopLossPrice) ||
-          desiredProfit <= 0 ||
-          entryPrice <= 0 ||
-          takeProfitPrice <= 0 ||
-          stopLossPrice <= 0
-        ) {
-          resetResults();
-          return;
+            resultValue1.textContent = `$${formatNumber(requiredMargin)}`;
+            resultValue1Idr.textContent = `${formatRupiah(requiredMargin * USD_TO_IDR_RATE)}`;
+            positionSizeResult.textContent = `$${formatNumber(positionSize)}`;
+            positionSizeResultIdr.textContent = `${formatRupiah(positionSize * USD_TO_IDR_RATE)}`;
+            lossResult.textContent = `$${formatNumber(potentialLoss)}`;
+            lossResultIdr.textContent = `${formatRupiah(potentialLoss * USD_TO_IDR_RATE)}`;
+            rrrResult.textContent = `1 : ${rrr.toFixed(2)}`;
         }
 
-        const isLong = takeProfitPrice > entryPrice;
-        if (
-          (isLong &&
-            (entryPrice >= takeProfitPrice || entryPrice <= stopLossPrice)) ||
-          (!isLong &&
-            (entryPrice <= takeProfitPrice || entryPrice >= stopLossPrice))
-        ) {
-          showError();
-          return;
+        function calculateFromMargin() {
+            const margin = parseFloat(marginInput.value);
+            const leverage = parseFloat(leverageSlider.value);
+            const entryPrice = parseFloat(entryPriceInput.value);
+            const takeProfitPrice = parseFloat(takeProfitInput.value);
+            const stopLossPrice = parseFloat(stopLossInput.value);
+
+            if (isNaN(margin) || isNaN(entryPrice) || isNaN(takeProfitPrice) || isNaN(stopLossPrice) || margin <= 0 || entryPrice <= 0 || takeProfitPrice <= 0 || stopLossPrice <= 0) {
+                resetResults(); return;
+            }
+            
+            const isLong = takeProfitPrice > entryPrice;
+            if ((isLong && (entryPrice >= takeProfitPrice || entryPrice <= stopLossPrice)) || (!isLong && (entryPrice <= takeProfitPrice || entryPrice >= stopLossPrice))) {
+                showError(); return;
+            }
+
+            const positionSize = margin * leverage;
+            const quantity = positionSize / entryPrice;
+            const potentialProfit = quantity * Math.abs(takeProfitPrice - entryPrice);
+            const potentialLoss = quantity * Math.abs(entryPrice - stopLossPrice);
+            const rrr = potentialLoss > 0 ? potentialProfit / potentialLoss : 0;
+
+            resultValue1.textContent = `$${formatNumber(potentialProfit)}`;
+            resultValue1Idr.textContent = `${formatRupiah(potentialProfit * USD_TO_IDR_RATE)}`;
+            positionSizeResult.textContent = `$${formatNumber(positionSize)}`;
+            positionSizeResultIdr.textContent = `${formatRupiah(positionSize * USD_TO_IDR_RATE)}`;
+            lossResult.textContent = `$${formatNumber(potentialLoss)}`;
+            lossResultIdr.textContent = `${formatRupiah(potentialLoss * USD_TO_IDR_RATE)}`;
+            rrrResult.textContent = `1 : ${rrr.toFixed(2)}`;
         }
 
-        const priceDiffToProfit = Math.abs(takeProfitPrice - entryPrice);
-        if (priceDiffToProfit === 0) {
-          resetResults();
-          return;
+        function handleModeChange() {
+            const isMarginMode = modeToggle.checked;
+            const labelMode1 = document.getElementById('labelMode1');
+            const labelMode2 = document.getElementById('labelMode2');
+            
+            modeProfitInputs.classList.toggle('hidden', isMarginMode);
+            modeMarginInputs.classList.toggle('hidden', !isMarginMode);
+
+            if (isMarginMode) {
+                labelMode1.classList.remove('text-white');
+                labelMode1.classList.add('text-gray-500');
+                labelMode2.classList.remove('text-gray-500');
+                labelMode2.classList.add('text-white');
+                resultLabel1.textContent = 'Potensi Keuntungan:';
+            } else {
+                labelMode1.classList.add('text-white');
+                labelMode1.classList.remove('text-gray-500');
+                labelMode2.classList.add('text-gray-500');
+                labelMode2.classList.remove('text-white');
+                resultLabel1.textContent = 'Margin yang Dibutuhkan:';
+            }
+            // Reset only the mode-specific inputs
+            desiredProfitInput.value = '';
+            marginInput.value = '';
+            calculate();
         }
-        const quantity = desiredProfit / priceDiffToProfit;
-        const positionSize = quantity * entryPrice;
-        const priceDiffToLoss = Math.abs(entryPrice - stopLossPrice);
-        const potentialLoss = quantity * priceDiffToLoss;
-        const requiredMargin = potentialLoss;
-        const leverage = requiredMargin > 0 ? positionSize / requiredMargin : 0;
-        const rrr = potentialLoss > 0 ? desiredProfit / potentialLoss : 0;
-
-        resultValue1.textContent = `$${formatNumber(requiredMargin)}`;
-        resultValue1Idr.textContent = `${formatRupiah(
-          requiredMargin * USD_TO_IDR_RATE
-        )}`;
-        resultValue2.textContent = `${leverage.toFixed(2)}x`;
-        lossResult.textContent = `$${formatNumber(potentialLoss)}`;
-        lossResultIdr.textContent = `${formatRupiah(
-          potentialLoss * USD_TO_IDR_RATE
-        )}`;
-        rrrResult.textContent = `1 : ${rrr.toFixed(2)}`;
-      }
-
-      function calculateFromMargin() {
-        const margin = parseFloat(marginInput.value);
-        const leverage = parseFloat(leverageInput.value);
-        const entryPrice = parseFloat(entryPriceInput.value);
-        const takeProfitPrice = parseFloat(takeProfitInput.value);
-        const stopLossPrice = parseFloat(stopLossInput.value);
-
-        if (
-          isNaN(margin) ||
-          isNaN(leverage) ||
-          isNaN(entryPrice) ||
-          isNaN(takeProfitPrice) ||
-          isNaN(stopLossPrice) ||
-          margin <= 0 ||
-          leverage <= 0 ||
-          entryPrice <= 0 ||
-          takeProfitPrice <= 0 ||
-          stopLossPrice <= 0
-        ) {
-          resetResults();
-          return;
+        
+        function handleSliderUpdate() {
+            leverageValue.textContent = `${leverageSlider.value}x`;
+            calculate();
         }
 
-        const isLong = takeProfitPrice > entryPrice;
-        if (
-          (isLong &&
-            (entryPrice >= takeProfitPrice || entryPrice <= stopLossPrice)) ||
-          (!isLong &&
-            (entryPrice <= takeProfitPrice || entryPrice >= stopLossPrice))
-        ) {
-          showError();
-          return;
+        function calculate() {
+            if (modeToggle.checked) {
+                calculateFromMargin();
+            } else {
+                calculateFromProfit();
+            }
+        }
+        
+        function formatNumber(num) {
+            return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
         }
 
-        const positionSize = margin * leverage;
-        const quantity = positionSize / entryPrice;
-        const potentialProfit =
-          quantity * Math.abs(takeProfitPrice - entryPrice);
-        const potentialLoss = quantity * Math.abs(entryPrice - stopLossPrice);
-        const rrr = potentialLoss > 0 ? potentialProfit / potentialLoss : 0;
-
-        resultValue1.textContent = `$${formatNumber(potentialProfit)}`;
-        resultValue1Idr.textContent = `${formatRupiah(
-          potentialProfit * USD_TO_IDR_RATE
-        )}`;
-        resultValue2.textContent = `$${formatNumber(positionSize)}`;
-        lossResult.textContent = `$${formatNumber(potentialLoss)}`;
-        lossResultIdr.textContent = `${formatRupiah(
-          potentialLoss * USD_TO_IDR_RATE
-        )}`;
-        rrrResult.textContent = `1 : ${rrr.toFixed(2)}`;
-      }
-
-      function handleModeChange() {
-        const isMarginMode = modeToggle.checked;
-        const labelMode1 = document.getElementById("labelMode1");
-        const labelMode2 = document.getElementById("labelMode2");
-
-        modeProfitInputs.classList.toggle("hidden", isMarginMode);
-        modeMarginInputs.classList.toggle("hidden", !isMarginMode);
-
-        if (isMarginMode) {
-          labelMode1.classList.remove("text-white");
-          labelMode1.classList.add("text-gray-500");
-          labelMode2.classList.remove("text-gray-500");
-          labelMode2.classList.add("text-white");
-
-          resultLabel1.textContent = "Potensi Keuntungan:";
-          resultLabel2.textContent = "Ukuran Posisi:";
-        } else {
-          labelMode1.classList.add("text-white");
-          labelMode1.classList.remove("text-gray-500");
-          labelMode2.classList.add("text-gray-500");
-          labelMode2.classList.remove("text-white");
-
-          resultLabel1.textContent = "Margin yang Dibutuhkan:";
-          resultLabel2.textContent = "Leverage yang Diperlukan:";
+        function resetResults() {
+            resultValue1.textContent = '-';
+            positionSizeResult.textContent = '-';
+            lossResult.textContent = '-';
+            rrrResult.textContent = '-';
+            resultValue1Idr.textContent = '';
+            positionSizeResultIdr.textContent = '';
+            lossResultIdr.textContent = '';
         }
-        allInputs.forEach((input) => (input.value = ""));
-        resetResults();
-      }
 
-      function calculate() {
-        if (modeToggle.checked) {
-          calculateFromMargin();
-        } else {
-          calculateFromProfit();
+        function showError() {
+            resultValue1.textContent = 'Invalid';
+            positionSizeResult.textContent = 'Invalid';
+            lossResult.textContent = 'Invalid';
+            rrrResult.textContent = 'Invalid';
+            resultValue1Idr.textContent = 'Input tidak valid';
+            positionSizeResultIdr.textContent = 'Input tidak valid';
+            lossResultIdr.textContent = 'Input tidak valid';
         }
-      }
 
-      function formatNumber(num) {
-        return num.toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        });
-      }
+        // --- Event Listeners ---
+        modeToggle.addEventListener('change', handleModeChange);
+        leverageSlider.addEventListener('input', handleSliderUpdate);
+        
+        // Remove slider from this list to prevent double calculation on slider change
+        [desiredProfitInput, marginInput, entryPriceInput, takeProfitInput, stopLossInput].forEach(input => input.addEventListener('input', calculate));
 
-      function formatRupiah(num) {
-        return new Intl.NumberFormat("id-ID", {
-          style: "currency",
-          currency: "IDR",
-          minimumFractionDigits: 0,
-        }).format(num);
-      }
-
-      function resetResults() {
-        resultValue1.textContent = "-";
-        resultValue2.textContent = "-";
-        lossResult.textContent = "-";
-        rrrResult.textContent = "-";
-        resultValue1Idr.textContent = "";
-        lossResultIdr.textContent = "";
-      }
-
-      function showError() {
-        resultValue1.textContent = "Invalid";
-        resultValue2.textContent = "Invalid";
-        lossResult.textContent = "Invalid";
-        rrrResult.textContent = "Invalid";
-        resultValue1Idr.textContent = "Input tidak valid";
-        lossResultIdr.textContent = "Input tidak valid";
-      }
-
-      // --- Event Listeners ---
-      modeToggle.addEventListener("change", handleModeChange);
-      allInputs.forEach((input) => input.addEventListener("input", calculate));
-
-      // Initial setup
-      handleModeChange();
+        // Initial setup
+        handleModeChange();
+        handleSliderUpdate();
     </script>
-  </body>
+</body>
 </html>
+
